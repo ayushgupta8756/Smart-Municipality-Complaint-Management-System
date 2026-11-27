@@ -229,12 +229,18 @@ def login():
 
     if request.method == 'POST':
 
-        email = request.form['email']
+        email = request.form['email'].strip()
         password = request.form['password']
 
         user = User.query.filter_by(email=email).first()
 
-        if user and user.check_password(password):
+        # Debug login credentials (password is never printed)
+        password_ok = user.check_password(password) if user else False
+
+        print("[LOGIN DEBUG] User found:", user is not None)
+        print("[LOGIN DEBUG] Password matched:", password_ok)
+
+        if user and password_ok:
 
             login_user(user)
 
