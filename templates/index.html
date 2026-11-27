@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Smart Municipality{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2">
+                    Digital Citizen Services
+                </span>
+
+                <h1 class="display-4 fw-bold text-white">
+                    Smart Municipality Complaint Management System
+                </h1>
+
+                <p class="lead text-light mt-3">
+                    Report civic issues like road damage, garbage collection,
+                    water supply and street lights. Track every complaint
+                    online with real-time status updates.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="/register" class="btn btn-warning btn-lg me-3 px-4">
+                        Register Complaint
+                    </a>
+
+                    <a href="/login" class="btn btn-outline-light btn-lg px-4">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 text-center">
+
+                <div class="hero-card">
+
+                    <h3>Citizen Services</h3>
+
+                    <hr>
+
+                    <p>🗑 Garbage Collection</p>
+
+                    <p>💡 Street Light</p>
+
+                    <p>🚧 Road Repair</p>
+
+                    <p>💧 Water Supply</p>
+
+                    <p>🌳 Public Parks</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<br><br>
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h2>🛣️</h2>
+
+                <h4>Road Issues</h4>
+
+                <p>
+                    Report potholes, damaged roads and traffic related issues.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h2>💡</h2>
+
+                <h4>Street Lights</h4>
+
+                <p>
+                    Report damaged or non-working street lights in your area.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h2>🗑️</h2>
+
+                <h4>Garbage</h4>
+
+                <p>
+                    Report garbage collection and cleanliness related complaints.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+<h2 class="text-center mb-4">
+    Complaint Statistics
+</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <h1 class="text-primary">{{ total }}</h1>
+            <h5>Total Complaints</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <h1 class="text-warning">{{ pending }}</h1>
+            <h5>Pending</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <h1 class="text-success">{{ resolved }}</h1>
+            <h5>Resolved</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <h1 class="text-info">{{ in_progress }}</h1>
+            <h5>In Progress</h5>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-5">
+<h2 class="text-center mb-4">
+    Why Choose Our Portal?
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-center">
+
+            <div class="card-body">
+
+                <h1>⚡</h1>
+
+                <h5>Fast Complaint</h5>
+
+                <p>
+                    Submit complaints within a few seconds.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-center">
+
+            <div class="card-body">
+
+                <h1>📍</h1>
+
+                <h5>Track Status</h5>
+
+                <p>
+                    Check complaint progress anytime.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-center">
+
+            <div class="card-body">
+
+                <h1>📧</h1>
+
+                <h5>Email Updates</h5>
+
+                <p>
+                    Receive notifications on every status update.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-center">
+
+            <div class="card-body">
+
+                <h1>🔒</h1>
+
+                <h5>Secure</h5>
+
+                <p>
+                    Safe login and secure complaint management.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="text-center">
+
+    <h2>Ready to Improve Your City?</h2>
+
+    <p>
+        Join Smart Municipality and help make your city cleaner, safer and smarter.
+    </p>
+
+    <a href="/register" class="btn btn-primary btn-lg">
+        Get Started
+    </a>
+
+</div>
+
+{% endblock %}

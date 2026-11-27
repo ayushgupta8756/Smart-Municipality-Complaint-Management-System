@@ -1,0 +1,130 @@
+ {% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                <div class="text-center mb-4">
+
+                    <i class="bi bi-exclamation-triangle-fill text-danger"
+                       style="font-size:65px;"></i>
+
+                    <h2 class="fw-bold mt-3">
+                        Register New Complaint
+                    </h2>
+
+                    <p class="text-muted">
+                        Help us improve your city by reporting civic issues.
+                    </p>
+
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            <i class="bi bi-grid-fill"></i>
+                            Complaint Category
+                        </label>
+
+                        <select class="form-select form-select-lg"
+                                name="category"
+                                required>
+
+                            <option value="">Select Category</option>
+                            <option value="Road/Pothole">🛣️ Road / Pothole</option>
+                            <option value="Water Supply">💧 Water Supply</option>
+                            <option value="Garbage Collection">🗑️ Garbage Collection</option>
+                            <option value="Streetlight">💡 Street Light</option>
+                            <option value="Drainage">🌊 Drainage</option>
+                            <option value="Other">📌 Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control form-control-lg"
+                            name="location"
+                            placeholder="Area / Landmark / Ward Number"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            <i class="bi bi-card-text"></i>
+                            Description
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            rows="5"
+                            name="description"
+                            placeholder="Describe the issue in detail..."
+                            required></textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            <i class="bi bi-image-fill"></i>
+                            Upload Complaint Image
+                        </label>
+
+                        <input
+                            id="imageInput"
+                            class="form-control"
+                            type="file"
+                            name="image"
+                            accept=".jpg,.jpeg,.png">
+
+                        <!-- Image Preview -->
+                        <img id="preview"
+                             src=""
+                             class="img-fluid rounded shadow mt-3"
+                             style="display:none; max-height:250px;">
+
+                        <div class="form-text">
+                            Supported formats: JPG, JPEG, PNG
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger btn-lg w-100">
+
+                        <i class="bi bi-send-fill"></i>
+                        Submit Complaint
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

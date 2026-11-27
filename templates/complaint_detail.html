@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>Complaint #{{ complaint.id }}</h2>
+    <p><strong>Category:</strong> {{ complaint.category }}</p>
+    <p><strong>Location:</strong> {{ complaint.location }}</p>
+    <p><strong>Description:</strong> {{ complaint.description }}</p>
+    <p><strong>Status:</strong> <span class="status status-{{ complaint.status | replace(' ', '') }}">{{ complaint.status }}</span></p>
+    <p><strong>Filed On:</strong> {{ complaint.created_at.strftime('%d-%m-%Y %H:%M') }}</p>
+    <p><strong>Last Updated:</strong> {{ complaint.updated_at.strftime('%d-%m-%Y %H:%M') }}</p>
+    <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+</div>
+{% endblock %}

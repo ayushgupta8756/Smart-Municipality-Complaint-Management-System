@@ -206,7 +206,7 @@ tempCodeRunnerFile.py
 # Ruff stuff:
 .ruff_cache/
 
-# PyPI configuration file
+ # PyPI configuration file
 .pypirc
 
 # Marimo
@@ -216,3 +216,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cursor
+.cursorignore
+.cursorindexingignore
+
+# Local environment
+.venv/
+__pycache__/
+instance/
+.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal uploads
+static/uploads/

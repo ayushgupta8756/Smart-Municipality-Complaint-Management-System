@@ -1,0 +1,101 @@
+ {% extends 'base.html' %}
+{% block content %}
+
+<div class="hero-overlay">
+<div class="container py-4">
+
+<!-- Welcome -->
+<div class="dashboard-header">
+    <h2>👋 Welcome, {{ current_user.name }}</h2>
+    <p>Track your complaints and submit new issues easily.</p>
+
+    <a href="{{ url_for('new_complaint') }}" class="btn btn-primary">
+        ➕ Register New Complaint
+    </a>
+</div>
+
+<!-- Statistics -->
+  
+<h3 class="mb-3">📋 My Complaints</h3>
+
+{% if complaints %}
+
+<div class="table-responsive">
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead class="table-dark">
+
+<tr>
+    <th>ID</th>
+    <th>Category</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for c in complaints %}
+
+<tr>
+
+    <td>#{{ c.id }}</td>
+
+    <td>{{ c.category }}</td>
+
+    <td>{{ c.location }}</td>
+
+    <td>
+        <span class="status status-{{ c.status | replace(' ','') }}">
+            {{ c.status }}
+        </span>
+    </td>
+
+    <td>{{ c.created_at.strftime('%d-%m-%Y') }}</td>
+
+    <td>
+
+        <a href="{{ url_for('complaint_detail', complaint_id=c.id) }}"
+           class="btn btn-sm btn-primary">
+
+            View Details
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+ {% else %}
+
+<div class="alert alert-info text-center">
+
+    <h4>No complaints yet.</h4>
+
+    <p>Click below to register your first complaint.</p>
+
+    <a href="{{ url_for('new_complaint') }}" class="btn btn-success">
+        ➕ Register Complaint
+    </a>
+
+</div>
+
+{% endif %}
+
+</div>   <!-- container -->
+
+</div>   <!-- hero-overlay -->
+
+{% endblock %}
