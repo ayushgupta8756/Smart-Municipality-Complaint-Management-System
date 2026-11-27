@@ -729,14 +729,28 @@ def unblock_user(user_id):
 def init_db():
     with app.app_context():
         db.create_all()
+
         if not User.query.filter_by(email=ADMIN_EMAIL).first():
-            admin = User(name='Admin', email=ADMIN_EMAIL, phone='0000000000', is_admin=True)
-            admin.set_password('admin123')  # change after first login
-            db.session.add(admin)
-            db.session.commit()
-            print(f"[INFO] Default admin created -> email: {ADMIN_EMAIL} | password: admin123")
+            admin_password = os.environ.get('ADMIN_PASSWORD')
+
+            if admin_password:
+                admin = User(
+                    name='Admin',
+                    email=ADMIN_EMAIL,
+                    phone='0000000000',
+                    is_admin=True
+                )
+                admin.set_password(admin_password)
+                db.session.add(admin)
+                db.session.commit()
+                print("[INFO] Admin created successfully!")
+            else:
+                print("[WARNING] ADMIN_PASSWORD not configured!")
+
+
+# Create database tables when the app starts
+init_db()
 
 
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
