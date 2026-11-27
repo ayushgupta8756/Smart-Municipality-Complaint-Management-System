@@ -730,22 +730,26 @@ def init_db():
     with app.app_context():
         db.create_all()
 
-        if not User.query.filter_by(email=ADMIN_EMAIL).first():
-            admin_password = os.environ.get('ADMIN_PASSWORD')
+        admin_password = os.environ.get('ADMIN_PASSWORD')
+        admin = User.query.filter_by(email=ADMIN_EMAIL).first()
 
-            if admin_password:
+        if admin_password:
+            if not admin:
                 admin = User(
                     name='Admin',
                     email=ADMIN_EMAIL,
                     phone='0000000000',
                     is_admin=True
                 )
-                admin.set_password(admin_password)
                 db.session.add(admin)
-                db.session.commit()
-                print("[INFO] Admin created successfully!")
-            else:
-                print("[WARNING] ADMIN_PASSWORD not configured!")
+
+            admin.is_admin = True
+            admin.set_password(admin_password)
+            db.session.commit()
+
+            print("[INFO] Admin password updated successfully!")
+        else:
+            print("[WARNING] ADMIN_PASSWORD not configured!")
 
 
 # Create database tables when the app starts
